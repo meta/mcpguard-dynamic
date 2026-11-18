@@ -792,14 +792,3 @@ class ProcessSandbox:
             return True
         # By default, deny exec in fallback mode
         return False
-
-    def get_restricted_env(self) -> Dict[str, str]:
-        """Get the restricted environment for subprocess execution."""
-        if self._restricted_env:
-            return self._restricted_env.copy()
-        # Default minimal env
-        return {
-            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-            "HOME": os.environ.get("HOME", "/tmp"),
-            "LANG": os.environ.get("LANG", "C.UTF-8"),
-        }
