@@ -779,13 +779,6 @@ class ProcessSandbox:
 
         return True
 
-    def check_network_access(self, host: str, port: int) -> bool:
-        """Check if network access is allowed under this sandbox."""
-        if not self._active:
-            return True
-        # By default, deny all network access in fallback mode
-        return False
-
     def check_exec(self, command: str) -> bool:
         """Check if process execution is allowed under this sandbox."""
         if not self._active:
