@@ -13,7 +13,11 @@ We welcome contributions: new MCP servers, additional test cases, policy improve
 
 1. Fork the repo and create your branch from `main`.
 2. If you added code that should be tested, add a corresponding test case under `test_cases/`.
-3. If you changed the proxy or the eBPF programs, run `python3 -m runner.smoke_test` and confirm it passes.
+3. Run `python3 -m unittest discover -s runner -p test_offline.py -v` from the
+   repository root for offline L1/L2 checks. These do not execute MCP servers or
+   load eBPF programs. If you changed the proxy or eBPF programs, also run
+   `python3 -m runner.smoke_test` on an isolated test host and record its scope
+   separately; the benchmark includes intentionally malicious servers.
 4. Make sure your code lints (follow the existing style; the Python code is `black`-formatted).
 5. Open a pull request against `main` with a clear description of the change and the threat model it addresses.
 
